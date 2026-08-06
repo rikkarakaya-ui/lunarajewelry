@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunara Jewelry | Lüks & Premium Mücevher Koleksiyonu</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js (Lüks 3D Görsel Efektler İçin) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Üst Duyuru Bandı -->
+    <div class="announcement-bar">
+        <p>Tüm siparişlerinizde <strong>Ücretsiz Sigortalı Kargo</strong> ve Özel Hediye Kutusu Seçeneği</p>
+    </div>
+
+    <!-- Header / Navigasyon -->
+    <header class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <!-- Logo -->
+            <a href="#ana-sayfa" class="brand-logo">
+                <span class="logo-text">LUNARA</span>
+                <span class="logo-subtext">HAUTE JOAILLERIE</span>
+            </a>
+
+            <!-- Ana Menü -->
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#ana-sayfa" class="nav-link active">Ana Sayfa</a></li>
+                    <li><a href="#yeni-koleksiyon" class="nav-link">Yeni Koleksiyon</a></li>
+                    <li class="dropdown">
+                        <a href="#urunler" class="nav-link">Kadın Takıları <span class="arrow">▾</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#urunler" onclick="filterCategory('kolye')">Kolyeler</a></li>
+                            <li><a href="#urunler" onclick="filterCategory('yuzuk')">Yüzükler</a></li>
+                            <li><a href="#urunler" onclick="filterCategory('bileklik')">Bileklikler</a></li>
+                            <li><a href="#urunler" onclick="filterCategory('kupe')">Küpeler</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#kampanyalar" class="nav-link">Kampanyalar</a></li>
+                    <li><a href="#hakkimizda" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="#iletisim" class="nav-link">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <!-- Sağ İkonlar -->
+            <div class="nav-actions">
+                <button class="action-btn" id="searchBtn" title="Ara" aria-label="Arama Yap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <button class="action-btn" id="wishlistBtn" title="Favoriler" aria-label="Favorilerim">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="action-btn cart-icon-btn" id="cartToggleBtn" title="Sepetim" aria-label="Sepeti Aç">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Vitrin Bölümü -->
+        <section id="ana-sayfa" class="hero-section">
+            <div class="hero-overlay"></div>
+            
+            <!-- 3D WebGL Canvas Alanı -->
+            <div id="hero-3d-container" class="hero-3d-canvas"></div>
+
+            <div class="hero-content">
+                <span class="hero-subtitle">2025 YAZ ÖZEL KOLEKSİYONU</span>
+                <h1 class="hero-title">Zarafetin Altın Dokunuşu</h1>
+                <p class="hero-description">İnce işçilik ve nadide pırlantaların buluştuğu Lunara tasarımları ile ışıltınızı sonsuzluğa taşıyın.</p>
+                <div class="hero-buttons">
+                    <a href="#urunler" class="btn btn-primary shimmer-btn">Koleksiyonu Keşfet</a>
+                    <a href="#yeni-koleksiyon" class="btn btn-outline">Hikayemizi İncele</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ek Güven Alanları (Trust Badges) -->
+        <section class="trust-section">
+            <div class="container trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    </div>
+                    <div class="trust-info">
+                        <h3>Güvenli Ödeme</h3>
+                        <p>256-Bit SSL koruması ve taksit imkanı</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.24-4.04a1 1 0 0 0-.78-.34H15"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                    </div>
+                    <div class="trust-info">
+                        <h3>Hızlı & Sigortalı Kargo</h3>
+                        <p>Aynı gün değer korumalı teslimat</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </div>
+                    <div class="trust-info">
+                        <h3>Kolay İade & Değişim</h3>
+                        <p>14 gün içinde koşulsuz iade hakkı</p>
+                    </div>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="trust-info">
+                        <h3>7/24 Özel Danışmanlık</h3>
+                        <p>Mücevher uzmanınız her an yanınızda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Öne Çıkan Kategoriler -->
+        <section id="yeni-koleksiyon" class="categories-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">MÜKEMMEL TERCİHLER</span>
+                    <h2 class="section-title">Kategorilere Göre Keşfedin</h2>
+                    <div class="gold-divider"></div>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card crystal-glow" onclick="filterCategory('kolye')">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80" alt="Kolyeler">
+                        <div class="category-content">
+                            <h3>Kolyeler</h3>
+                            <span>Koleksiyonu İncele &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card crystal-glow" onclick="filterCategory('yuzuk')">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" alt="Yüzükler">
+                        <div class="category-content">
+                            <h3>Yüzükler</h3>
+                            <span>Koleksiyonu İncele &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card crystal-glow" onclick="filterCategory('bileklik')">
+                        <img src="https://images.unsplash.com/photo-1611591475140-be38b638e308?auto=format&fit=crop&w=800&q=80" alt="Bileklikler">
+                        <div class="category-content">
+                            <h3>Bileklikler</h3>
+                            <span>Koleksiyonu İncele &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card crystal-glow" onclick="filterCategory('kupe')">
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80" alt="Küpeler">
+                        <div class="category-content">
+                            <h3>Küpeler</h3>
+                            <span>Koleksiyonu İncele &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ürünler ve Filtreleme -->
+        <section id="urunler" class="products-section section-padding bg-cream">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">ÖZEL TASARIMLAR</span>
+                    <h2 class="section-title">Seçkin Takı Koleksiyonu</h2>
+                    <div class="gold-divider"></div>
+                </div>
+
+                <!-- Filtre Butonları -->
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">Tüm Ürünler</button>
+                    <button class="filter-btn" data-filter="kolye">Kolyeler</button>
+                    <button class="filter-btn" data-filter="yuzuk">Yüzükler</button>
+                    <button class="filter-btn" data-filter="bileklik">Bileklikler</button>
+                    <button class="filter-btn" data-filter="kupe">Küpeler</button>
+                </div>
+
+                <!-- Ürün Izgarası -->
+                <div class="product-grid" id="productGrid">
+                    <!-- Ürünler JavaScript ile dinamik beslenecek -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Özel Kampanya Bannerı -->
+        <section id="kampanyalar" class="campaign-banner">
+            <div class="campaign-bg"></div>
+            <div class="container campaign-content">
+                <span class="badge-gold">SINIRLI SÜRELİ ÖZEL TEKLİF</span>
+                <h2>Işıltınızı Lunara Dokunuşu ile Taçlandırın</h2>
+                <p>Seçili pırlanta ve 18 ayar altın tasarımlarda net %20 indirim fırsatını kaçırmayın. Özel hediye paketi ve sertifikasıyla birlikte.</p>
+                <div class="campaign-countdown">
+                    <div class="time-box"><span id="days">02</span><small>Gün</small></div>
+                    <div class="time-box"><span id="hours">14</span><small>Saat</small></div>
+                    <div class="time-box"><span id="minutes">38</span><small>Dakika</small></div>
+                    <div class="time-box"><span id="seconds">45</span><small>Saniye</small></div>
+                </div>
+                <a href="#urunler" class="btn btn-primary shimmer-btn mt-20">Ayrıcalıklı Alışverişe Başla</a>
+            </div>
+        </section>
+
+        <!-- Hakkımızda Bölümü -->
+        <section id="hakkimizda" class="about-section section-padding">
+            <div class="container about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80" alt="Lunara Jewelry Zanaatkarlığı">
+                    <div class="experience-badge">
+                        <span class="years">25+</span>
+                        <span class="text">Yıllık Ustalık ve Zanaat</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-subtitle">LUNARA MİRASI</span>
+                    <h2 class="section-title">Sanat, Tutku ve Kusursuz Lüks</h2>
+                    <div class="gold-divider left-align"></div>
+                    <p>Lunara Jewelry olarak 1999'dan bu yana eşsiz mücevher tasarımlarını yüksek zanaat gelenekleriyle birleştiriyoruz. Her bir parçamız, usta kuyumcularımızın elinde etik kaynaklardan elde edilen pırlanta ve değerli taşlarla hayat buluyor.</p>
+                    <p>Amacımız yalnızca bir takı sunmak değil; hayatınızın en özel anlarına eşlik edecek, kuşaktan kuşağa aktarılacak ölümsüz birer miras yaratmaktır.</p>
+                    <ul class="about-features">
+                        <li>✦ %100 Etik Ve Sertifikalı Değerli Taşlar</li>
+                        <li>✦ El İşçiliği Özel Mimaride Tasarımlar</li>
+                        <li>✦ Kişiselleştirilebilir Gravür Ve Ölçü Hizmeti</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Müşteri Yorumları -->
+        <section class="testimonials-section section-padding bg-cream">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">SİZDEN GELENLER</span>
+                    <h2 class="section-title">Ayrıcalıklı Deneyimler</h2>
+                    <div class="gold-divider"></div>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">"Aura Tektaş Yüzük modelini evlilik yıldönümümüz için tercih ettim. Işıltısı ve paketleme özeni kelimenin tam anlamıyla kusursuzdu."</p>
+                        <div class="testimonial-author">
+                            <strong>Zeynep Yılmaz</strong>
+                            <span>İstanbul</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">"Aethelgard Pırlanta Kolye elime ulaştığında fotoğraflarından çok daha büyüleyici olduğunu gördüm. Sertifikalı ve güvenilir hizmet için teşekkürler."</p>
+                        <div class="testimonial-author">
+                            <strong>Selin Kaya</strong>
+                            <span>Ankara</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-quote">"Müşteri hizmetlerinin ilgisi ve aynı gün sigortalı kargo imkanı olağanüstü. Lunara artık tek takı adresim."</p>
+                        <div class="testimonial-author">
+                            <strong>Merve Demir</strong>
+                            <span>İzmir</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim ve Bülten -->
+        <section id="iletisim" class="contact-section section-padding">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <span class="section-subtitle">BİZE ULAŞIN</span>
+                    <h2 class="section-title">Boutique & Müşteri Hizmetleri</h2>
+                    <div class="gold-divider left-align"></div>
+                    <p>Özel sipariş talepleriniz, ölçü danışmanlığı veya koleksiyon sorularınız için uzman ekibimiz size yardımcı olmaktan mutluluk duyar.</p>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <strong>Adres:</strong> Nişantaşı Abdi İpekçi Caddesi No: 42, Şişli / İstanbul
+                        </div>
+                        <div class="info-item">
+                            <strong>Telefon:</strong> +90 (212) 555 88 99
+                        </div>
+                        <div class="info-item">
+                            <strong>E-Posta:</strong> VIP@lunarajewelry.com
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form id="contactForm" class="contact-form">
+                        <h3>Özel İletişim Formu</h3>
+                        <div class="form-group">
+                            <input type="text" id="contactName" placeholder="Adınız Soyadınız" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contactEmail" placeholder="E-Posta Adresiniz" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contactMessage" rows="4" placeholder="Mesajınız veya Danışmak İstediğiniz Konu" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 shimmer-btn">Mesajı Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Alt Bilgi -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#ana-sayfa" class="brand-logo light">
+                    <span class="logo-text">LUNARA</span>
+                    <span class="logo-subtext">HAUTE JOAILLERIE</span>
+                </a>
+                <p>Zarafet ve lüksün zamansız buluşması. Özel tasarım mücevher koleksiyonlarımızla anılarınıza değer katıyoruz.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Hızlı Erişim</h4>
+                <ul>
+                    <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                    <li><a href="#yeni-koleksiyon">Yeni Koleksiyon</a></li>
+                    <li><a href="#urunler">Kadın Takıları</a></li>
+                    <li><a href="#kampanyalar">Kampanyalar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Kategoriler</h4>
+                <ul>
+                    <li><a href="#urunler" onclick="filterCategory('kolye')">Pırlanta Kolyeler</a></li>
+                    <li><a href="#urunler" onclick="filterCategory('yuzuk')">Altın Yüzükler</a></li>
+                    <li><a href="#urunler" onclick="filterCategory('bileklik')">Tasarım Bileklikler</a></li>
+                    <li><a href="#urunler" onclick="filterCategory('kupe')">Zarif Küpeler</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Müşteri Hizmetleri</h4>
+                <ul>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#iletisim">İletişim & Randevu</a></li>
+                    <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#">Gizlilik & Güvenlik</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Alt Telif, Ödeme Yöntemleri ve RehberWeb İmza Alanı -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p class="copyright">&copy; 2025 Lunara Jewelry. Tüm hakları saklıdır.</p>
+                <div class="payment-methods">
+                    <span>VISA</span>
+                    <span>MASTERCARD</span>
+                    <span>AMEX</span>
+                    <span>TROY</span>
+                </div>
+                <p class="developer-signature">
+                    Bu proje <a href="https://rehberweb.com" target="_blank" rel="noopener noreferrer">RehberWeb</a> tarafından tasarlanmış ve geliştirilmiştir.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sepet Paneli (Slide Drawer) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Alışveriş Sepetim (<span id="cartDrawerCount">0</span>)</h3>
+            <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- Sepet ürünleri JS ile doldurulacak -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Ara Toplam:</span>
+                <strong id="cartSubtotal">0,00 ₺</strong>
+            </div>
+            <p class="shipping-note">Kargo ve vergiler ödeme adımında hesaplanır.</p>
+            <button class="btn btn-primary w-100 shimmer-btn" onclick="checkout()">Siparişi Tamamla</button>
+        </div>
+    </aside>
+
+    <!-- Bildirim (Toast) Mesajı -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
